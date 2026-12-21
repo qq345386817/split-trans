@@ -83,14 +83,14 @@ for (const baseCopy of Object.values(locales)) {
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(copy.title)}</title><meta name="description" content="${escape(copy.description)}">
 <meta name="robots" content="index,follow"><meta name="theme-color" content="#2F6BFF">
-<meta name="phrasecut-api" content="https://quote.luopeike.com/study/analyze">
+<meta name="apple-itunes-app" content="app-id=6740488386">
 <meta property="og:title" content="${escape(copy.title)}"><meta property="og:description" content="${escape(copy.description)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/favicon/android-chrome-512x512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escape(copy.title)}"><meta name="twitter:description" content="${escape(copy.description)}"><meta name="twitter:image" content="${origin}/favicon/android-chrome-512x512.png">
 <link rel="canonical" href="${url}">${alternates}<link rel="alternate" hreflang="x-default" href="${origin}/study">
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <link rel="icon" href="/favicon/favicon.ico"><link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
 <link rel="stylesheet" href="/style/theme.css?v=${themeVersion}"><link rel="stylesheet" href="/style/base.css?v=${baseStyleVersion}"><link rel="stylesheet" href="/style/study.css?v=${studyStyleVersion}">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", "@id": url + "#application", name: "PhraseCut Online", applicationCategory: "EducationalApplication", operatingSystem: "Web", url, description: copy.description, inLanguage: copy.lang, isAccessibleForFree: true, featureList: ["Sentence translation", "Individual word translation", "Interest-based English excerpts from updating public RSS/API sources", "Original article and license attribution", "Browser pronunciation with adjustable speed and repeats", "CSV export", "Anki-compatible CSV export"], publisher: { "@type": "Person", name: "Peter Luo" }, isPartOf: { "@type": "WebSite", name: "PhraseCut", url: origin + "/" } })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", "@id": url + "#application", name: "PhraseCut Online", applicationCategory: "EducationalApplication", operatingSystem: "Web", url, description: copy.description, inLanguage: copy.lang, isAccessibleForFree: true, featureList: ["Curated contextual sentence showcase across 12 languages", "Multi-word phrase and phrasal verb breakdown", "Interest-based English excerpts from updating public RSS/API sources", "Browser pronunciation with adjustable speed and repeats", "CSV export", "Anki-compatible CSV export"], publisher: { "@type": "Person", name: "Peter Luo" }, isPartOf: { "@type": "WebSite", name: "PhraseCut", url: origin + "/" } })}</script>
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
 <script id="study-copy" type="application/json">${data}</script><script type="module" src="/js/study.mjs"></script>
 </head>
@@ -152,7 +152,8 @@ ${copy.lang === "en" ? `<section class="home-guides"><h2>${home.guide}</h2><div 
       const webSchema = { "@context": "https://schema.org", "@type": "WebApplication", "@id": homeURL + "#workspace", name: "PhraseCut Online", url: homeURL, applicationCategory: "EducationalApplication", operatingSystem: "Web", isAccessibleForFree: true, inLanguage: copy.lang, description: seo.toolDescription };
       content = content.replace("</head>", `<script type="application/ld+json" data-web-workspace>${JSON.stringify(webSchema)}</script>\n</head>`);
       if (!content.includes('src="/js/study.mjs"')) content = content.replace("</head>", '<script type="module" src="/js/study.mjs"></script>\n</head>');
-      if (!content.includes('name="phrasecut-api"')) content = content.replace("</head>", '<meta name="phrasecut-api" content="https://quote.luopeike.com/study/analyze">\n</head>');
+      content = content.replace(/<meta name="phrasecut-api"[^>]*>\n?/g, "");
+      if (!content.includes('name="apple-itunes-app"')) content = content.replace("</head>", '<meta name="apple-itunes-app" content="app-id=6740488386">\n</head>');
       content = content.replace(/<link rel="stylesheet" href="[^\"]*style\/study\.css[^\"]*">/g, "");
       content = content.replace("</head>", `<link rel="stylesheet" href="/style/study.css?v=${studyStyleVersion}"><script id="study-copy" type="application/json">${data}</script>\n</head>`);
       content = content.replace(/<title>[^<]*<\/title>/, `<title>${escape(seo.homeTitle)}</title>`)
@@ -183,6 +184,14 @@ ${copy.lang === "en" ? `<section class="home-guides"><h2>${home.guide}</h2><div 
         });
     }
     if (!content.includes('rel="describedby"')) content = content.replace("</head>", '<link rel="describedby" href="/llms.txt" type="text/plain">\n</head>');
+    if (!content.includes('name="apple-itunes-app"')) content = content.replace("</head>", '<meta name="apple-itunes-app" content="app-id=6740488386">\n</head>');
+    const pageCampaign = filename === "help.html" ? "help"
+      : filename === "support.html" ? "support"
+      : filename === "privacy-policy.html" ? "privacy"
+      : filename === "index.html" ? "home"
+      : "guide";
+    content = content.replace(/(<a\b[^>]*class="[^"]*\bdownload-link\b[^"]*"[^>]*href=")https:\/\/apps\.apple\.com\/app\/id6740488386(")/g, `$1${appStore}?ct=website-nav&mt=8$2`);
+    content = content.replace(/(<a\b[^>]*href=")https:\/\/apps\.apple\.com\/app\/id6740488386(")/g, `$1${appStore}?ct=website-${pageCampaign}&mt=8$2`);
     if (filename === "privacy-policy.html") {
       content = content.replace(/<p class="lead">[^<]*<\/p>/, `<p class="lead">${privacyDates[copy.lang]}</p>`);
       content = content.replace(/<section data-web-privacy>[\s\S]*?<\/section>/, "");
@@ -205,7 +214,7 @@ const facts = `# PhraseCut
 
 ## Online tool
 
-The website translates a whole sentence and individual words, offers browser pronunciation with adjustable speed and repeats, and exports selected words to CSV or Anki-compatible CSV. No account is needed. Translation is online Google machine translation from the browser, with a Cloudflare proxy available for network failures. The web endpoint can be rate-limited. Provider refusals are not retried through the proxy. Each analysis accepts up to 400 Unicode characters and 40 words. The website does not save history or maintain a review library. Individual word translations are not contextual AI tutor explanations. Available browser voices depend on the user's device; pronunciation is synthesized speech, not a publisher recording.
+The website provides a curated interactive contextual sentence showcase across 12 languages, demonstrating idiomatic full translations, multi-word phrase and phrasal verb breakdowns, browser pronunciation with adjustable speed and repeats, and CSV / Anki-compatible CSV export. No account is needed, and examples run directly in your browser without sending text to external translation services. Custom sentence input, live source feeds, local saving, and Apple Intelligence contextual breakdowns are available in the free iPhone, iPad, and Mac app. Available browser voices depend on the user's device; pronunciation is synthesized speech, not a publisher recording.
 
 ## Updating content sources
 
@@ -248,7 +257,7 @@ await writeFile(`${root}llms.txt`, `# PhraseCut
 
 The free website recommends excerpts from updating Wikipedia, Global Voices, NASA, and Wikivoyage sources, with original links and licenses. Recommendations are currently in English; pasted text supports ${languageCodes.length} translation languages. Refreshing the source cache does not mean an article was published today.
 
-The website has no saved history, review library or AI explanations. Native apps save sentence context, translations, language pairs and notes locally, and provide lightweight spaced review with optional local reminders that require notification permission. Native offline Apple Translation needs a supported source/target pair and installed language packs. Downloads and new recommendations require internet access. Optional sentence explanations require iOS 26/macOS 26 or later, eligible Apple Intelligence hardware, the feature enabled and a ready system model; availability varies. CSV/Anki CSV exports are files for manual import, not automatic account sync or APKG decks. Consult the App Store listing for current platform/region availability rather than a screenshot's version label. This file is an optional navigation aid, not a sitemap, robots policy, or Google ranking requirement.
+The website runs curated contextual examples locally in the browser with no saved history or review library and does not send text to external translation services. Native apps analyze your own sentences using Apple Intelligence (PrivateCloudComputeLanguageModel on OS 27+ and on-device SystemLanguageModel on OS 26+) on eligible hardware for supported languages, with offline Apple Translation fallback for other devices and languages. Native offline Apple Translation needs a supported source/target pair and installed language packs. Downloads and new recommendations require internet access. Native apps save sentence context, translations, language pairs and notes locally, and provide lightweight spaced review with optional local reminders that require notification permission. CSV/Anki CSV exports are files for manual import, not automatic account sync or APKG decks. Consult the App Store listing for current platform/region availability rather than a screenshot's version label. This file is an optional navigation aid, not a sitemap, robots policy, or search-engine ranking requirement.
 
 ## Product
 

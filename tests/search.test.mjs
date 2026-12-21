@@ -167,3 +167,36 @@ test("contact links opt out of technical email-protection redirects and no fake 
     }
   }
 });
+
+test("every public HTML page includes Smart App Banner and campaign-attributed App Store links", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const pages = [];
+  for (const entry of await readdir(root)) {
+    if (entry.endsWith(".html") && entry !== "404.html" && !entry.startsWith("google")) {
+      pages.push(entry);
+    }
+  }
+  for (const locale of Object.values(locales)) {
+    if (!locale.folder) continue;
+    for (const entry of await readdir(new URL(locale.folder + "/", root))) {
+      if (entry.endsWith(".html") && !entry.startsWith("google")) {
+        pages.push(`${locale.folder}/${entry}`);
+      }
+    }
+  }
+  assert.ok(pages.length >= 63);
+  for (const page of pages) {
+    const html = await readFile(new URL(page, root), "utf8");
+    assert.ok(
+      html.includes('<meta name="apple-itunes-app" content="app-id=6740488386">'),
+      `${page} missing Smart App Banner meta tag`
+    );
+    for (const match of html.matchAll(/<a\b[^>]*href="https:\/\/apps\.apple\.com\/app\/id6740488386([^"]*)"/g)) {
+      const query = match[1];
+      assert.ok(
+        query.includes("ct=website-") && query.includes("mt=8"),
+        `${page} has unattributed App Store link query: ${query}`
+      );
+    }
+  }
+});

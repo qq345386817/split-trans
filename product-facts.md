@@ -4,7 +4,7 @@
 
 ## Online tool
 
-The website translates a whole sentence and individual words, offers browser pronunciation with adjustable speed and repeats, and exports selected words to CSV or Anki-compatible CSV. No account is needed. Translation is online Google machine translation from the browser, with a Cloudflare proxy available for network failures. The web endpoint can be rate-limited. Provider refusals are not retried through the proxy. Each analysis accepts up to 400 Unicode characters and 40 words. The website does not save history or maintain a review library. Individual word translations are not contextual AI tutor explanations. Available browser voices depend on the user's device; pronunciation is synthesized speech, not a publisher recording.
+The website provides a curated interactive contextual sentence showcase across 12 languages, demonstrating idiomatic full translations, multi-word phrase and phrasal verb breakdowns, browser pronunciation with adjustable speed and repeats, and CSV / Anki-compatible CSV export. No account is needed, and examples run directly in your browser without sending text to external translation services. Custom sentence input, live source feeds, local saving, and Apple Intelligence contextual breakdowns are available in the free iPhone, iPad, and Mac app. Available browser voices depend on the user's device; pronunciation is synthesized speech, not a publisher recording.
 
 ## Updating content sources
 
@@ -44,7 +44,7 @@ Export a standard CSV or an Anki-compatible CSV from the app's Library. Saved co
 
 ### Prepare offline language resources
 
-The native app uses Apple Translation. Offline translation requires a supported source/target pair and installed language packs on the device. Downloading resources and fetching new recommended sentences need internet access. The website uses online Google machine translation instead; its language list does not describe Apple's translation availability.
+The native app uses Apple Intelligence (Private Cloud Compute on OS 27+ and on-device on OS 26+) on eligible devices for contextual translation and phrase breakdown, with Apple Translation fallback for other devices and languages. Offline translation requires a supported source/target pair and installed language packs on the device. Downloading resources and fetching new recommended sentences need internet access. The website runs curated contextual examples locally instead; its language list does not describe Apple's translation availability.
 
 ### Optional sentence explanations
 

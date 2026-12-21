@@ -1,43 +1,29 @@
 # PhraseCut Website
 
-Static, localized marketing and help pages, plus a browser-based sentence study
-workspace at `/study`, `/zh-hans/study`, `/zh-hant/study`, `/hi/study`, `/id/study`,
-`/vi/study`, `/pt-br/study`, `/fr/study`, `/de/study`, `/es/study`, `/ja/study`,
-and `/ko/study`.
+Static, localized marketing and help pages, plus an interactive browser-based
+contextual sentence showcase at `/study`, `/zh-hans/study`, `/zh-hant/study`,
+`/hi/study`, `/id/study`, `/vi/study`, `/pt-br/study`, `/fr/study`, `/de/study`,
+`/es/study`, `/ja/study`, and `/ko/study`.
 
-The workspace supports sentence translation, word breakdown, pronunciation,
-random recommendations with automatic analysis, and selected-word CSV / Anki
-CSV exports. It does not use accounts, cookies, browser storage, or a study
-database. Browser voices may need an online connection. Sentence and individual
-word translation use the keyless Google web translation implementation from
-SafariTranslateSearch, using Google's CORS-enabled translation-client host.
-Browser requests go directly to Google. Network failures may use the existing
-Worker proxy; Google refusals/rate limits do not trigger proxy retries.
-There are no Workers AI calls or paid-provider fallbacks. This differs from the
-Apple Translation engine used by the native app, and individual word meanings
-are not contextual AI explanations.
+The showcase displays five curated English sentences across twelve target
+languages with idiomatic full translations, multi-word phrase/phrasal verb
+breakdowns, browser pronunciation (0.5–1.5x speed, 1/3/5 repeats), and selected
+CSV / Anki CSV exports. It runs completely locally in the browser with no
+accounts, cookies, browser storage, or calls to external translation services
+(live Google web translation has been removed).
 
-Recommendations come from dynamic RSS/API sources and can be filtered by nine
-interest topics, source, and sentence length. Supported providers are Wikipedia,
-Global Voices, NASA (science/technology), and Wikivoyage (travel). The source
-registry is maintained by the companion Worker, with hourly R2 caches under
-`apps/Quotes/feeds/`. There are no fixed practice sentences in online responses.
-The UI displays author, original article link, source date, and license above
-the excerpt. CSV and Anki CSV retain attribution in additional columns. Stale
-cached material is explicitly labeled. Publication frequency varies by source.
-The API excludes the last recommended ID to avoid immediate repeats. The browser
-offers 0.5–1.5x pronunciation and one, three, or five repetitions of the full
-sentence. These settings stay in the tab; there is no browser storage. The
-native app additionally implements listening-first review and
-labeled fixed practice samples as an offline fallback. Native offline translation
-requires a supported source/target pair and installed language packs. Optional
-sentence explanations additionally require iOS 26/macOS 26 or later, eligible
-Apple Intelligence hardware, an enabled feature and a ready model. Local review
-reminders need notification permission. Exports are files for manual import,
-not automatic account sync. Consult the App Store listing for current release
-availability; screenshot version labels describe captured interfaces. Online source
-recommendations currently use English; pasted text supports twenty translation
-languages. Cache refresh time must not be presented as the publication date.
+Custom sentence analysis, live dynamic source recommendations (Wikipedia,
+Global Voices, NASA, Wikivoyage), local saving, and spaced repetition are
+available in the free iPhone, iPad, and Mac app. On eligible hardware, the
+native app uses Apple Intelligence (`PrivateCloudComputeLanguageModel` on
+OS 27+ and on-device `SystemLanguageModel` on OS 26+) for contextual sentence
+and phrase breakdowns, automatically falling back to Apple Translation
+(`.highFidelity` on OS 26.4+) for other devices or unsupported languages.
+Native offline translation requires a supported source/target pair and
+installed language packs. Local review reminders need notification permission.
+Exports are files for manual import, not automatic account sync. Consult the
+App Store listing for current release availability; screenshot version labels
+describe captured interfaces.
 
 ## Development
 
