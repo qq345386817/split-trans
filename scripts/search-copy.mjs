@@ -15,7 +15,7 @@ export const searchCopy = {
     questionsHeading: "Questions about online sentence learning",
     languageHeading: "Translation languages",
     faqs: [
-      ["Is the online sentence translator free?", "Yes. The web tool needs no account. It uses Google machine translation for the full sentence and individual words, with a limit of 400 characters and 40 words per analysis. Availability and rate limits still apply."],
+      ["Is the online sentence translator free?", "Yes. The web showcase needs no account and runs curated contextual examples locally in your browser without sending text to external translation services. Download the free iPhone, iPad, and Mac app to analyze your own sentences."],
       ["Can I export vocabulary from a sentence to Anki?", "Yes. Select the words you want and export Anki CSV. Import the file into Anki and map Word and Meaning to your front and back fields. Sentence, Translation, Source language, and Target language retain the original context. This is a CSV file, not an APKG deck."],
       ["Does each word translation describe its exact role in the sentence?", "Words are translated separately. A word with several meanings or a grammatical function may need the full sentence to interpret it correctly. Read the sentence translation alongside the word breakdown; these are machine translations, not AI tutor explanations."],
       ["Can I save sentences or use offline translation on the website?", "The website has no saved history or review library and needs an internet connection for translation. " + nativeCopy["en"].sections[4][2]]
@@ -33,7 +33,7 @@ export const searchCopy = {
     questionsHeading: "在线通过句子学单词的常见问题",
     languageHeading: "翻译语言",
     faqs: [
-      ["在线句子翻译和逐词翻译免费吗？", "免费，无需注册。网页使用 Google 机翻处理整句和单词，每次分析最多 400 个字符、40 个单词。服务可能受到可用性和请求频率限制。"],
+      ["在线句子翻译和逐词翻译免费吗？", "免费，无需注册。网页精选示例直接在浏览器本地运行，不会向外部翻译服务发送文本。下载免费的 iPhone、iPad 和 Mac App 即可分析你自己的句子。"],
       ["可以把句子里的单词导入 Anki 吗？", "可以。选择词汇并导出 Anki CSV，再在 Anki 中将 Word、Meaning 列映射到正面、背面。Sentence、Translation、Source language、Target language 列保留原句语境与语言对。导出的是 CSV 文件，不是 APKG 牌组。"],
       ["每个单词的翻译都是它在句子里的准确含义吗？", "单词会分别翻译，多义词或语法用词仍需结合整句理解。请同时参考整句译文和逐词结果；这些是机器翻译，不是 AI 语法讲解。"],
       ["网页版能保存句子或离线翻译吗？", "网页版不保存历史，也没有复习库；在线翻译需要网络连接。" + nativeCopy["zh-Hans"].sections[4][2]]
@@ -51,7 +51,7 @@ export const searchCopy = {
     questionsHeading: "線上透過句子學單字的常見問題",
     languageHeading: "翻譯語言",
     faqs: [
-      ["線上句子翻譯與逐字翻譯免費嗎？", "免費，不需註冊。網頁使用 Google 機器翻譯處理整句和單字，每次分析最多 400 個字元、40 個單字。服務可能受到可用性和請求頻率限制。"],
+      ["線上句子翻譯與逐字翻譯免費嗎？", "免費，不需註冊。網頁精選範例直接在瀏覽器本機執行，不會傳送文字至外部翻譯服務。下載免費的 iPhone、iPad 和 Mac App 即可分析你自己的句子。"],
       ["可以把句子裡的單字匯入 Anki 嗎？", "可以。選取單字並匯出 Anki CSV，再於 Anki 將 Word、Meaning 欄對應到正面、背面。Sentence、Translation、Source language、Target language 欄保留原句語境與語言組合。匯出的是 CSV 檔案，不是 APKG 牌組。"],
       ["每個單字的翻譯都是它在句子裡的準確意思嗎？", "單字會分別翻譯，多義字或語法用字仍需結合整句理解。請同時參考整句譯文與逐字結果；這些是機器翻譯，不是 AI 文法講解。"],
       ["網頁版能儲存句子或離線翻譯嗎？", "網頁版不儲存紀錄，也沒有複習庫；線上翻譯需要網路連線。" + nativeCopy["zh-Hant"].sections[4][2]]
@@ -69,7 +69,7 @@ export const searchCopy = {
     questionsHeading: "ऑनलाइन वाक्यों से सीखने के बारे में सवाल",
     languageHeading: "अनुवाद की भाषाएँ",
     faqs: [
-      ["क्या ऑनलाइन वाक्य और शब्दों का अनुवाद मुफ्त है?", "हाँ, खाता जरूरी नहीं है। वेब टूल पूरे वाक्य और शब्दों के लिए Google का मशीन अनुवाद इस्तेमाल करता है। हर विश्लेषण में अधिकतम 400 अक्षर और 40 शब्द हो सकते हैं। उपलब्धता और अनुरोध सीमा लागू रहती है।"],
+      ["क्या ऑनलाइन वाक्य और शब्दों का अनुवाद मुफ्त है?", "हाँ, खाता जरूरी नहीं है। वेब उदाहरण बिना किसी बाहरी अनुवाद सेवा को टेक्स्ट भेजे सीधे ब्राउज़र में चलते हैं। अपने वाक्यों का विश्लेषण करने के लिए मुफ़्त iPhone, iPad और Mac ऐप डाउनलोड करें।"],
       ["क्या वाक्य के शब्द Anki में निर्यात कर सकते हैं?", "हाँ। शब्द चुनकर Anki CSV निर्यात करें। Anki में Word और Meaning कॉलम को कार्ड के सामने और पीछे के फ़ील्ड से जोड़ें। Sentence, Translation, Source language और Target language मूल संदर्भ रखते हैं। यह CSV फ़ाइल है, APKG डेक नहीं।"],
       ["क्या हर शब्द का अनुवाद वाक्य में उसका सही अर्थ बताता है?", "शब्दों का अलग-अलग अनुवाद होता है। कई अर्थ वाले या व्याकरण में काम आने वाले शब्दों को समझने के लिए पूरे वाक्य को देखें। ये मशीन अनुवाद हैं, AI शिक्षक की व्याख्याएँ नहीं।"],
       ["क्या वेबसाइट वाक्य सहेजती है या ऑफलाइन अनुवाद करती है?", "वेबसाइट में इतिहास या पुनरावृत्ति लाइब्रेरी नहीं है और अनुवाद के लिए इंटरनेट चाहिए। " + nativeCopy["hi"].sections[4][2]]
@@ -87,7 +87,7 @@ export const searchCopy = {
     questionsHeading: "Pertanyaan tentang belajar dari kalimat online",
     languageHeading: "Bahasa terjemahan",
     faqs: [
-      ["Apakah penerjemah kalimat online ini gratis?", "Ya, tidak perlu akun. Versi web memakai terjemahan mesin Google untuk kalimat dan tiap kata, dengan batas 400 karakter dan 40 kata per analisis. Batas permintaan dan ketersediaan layanan tetap berlaku."],
+      ["Apakah penerjemah kalimat online ini gratis?", "Ya, tidak perlu akun. Contoh kontekstual web berjalan lokal di browser tanpa mengirim teks ke layanan eksternal. Unduh aplikasi iPhone, iPad, dan Mac gratis untuk menganalisis kalimat Anda sendiri."],
       ["Bisakah kosakata dari kalimat diekspor ke Anki?", "Bisa. Pilih kata dan ekspor Anki CSV. Saat mengimpor ke Anki, hubungkan kolom Word dan Meaning ke bagian depan dan belakang kartu. Sentence, Translation, Source language, dan Target language menyimpan konteks asli. Ini file CSV, bukan dek APKG."],
       ["Apakah arti tiap kata selalu sesuai dengan konteks kalimat?", "Kata diterjemahkan secara terpisah. Kata yang memiliki beberapa arti atau fungsi tata bahasa perlu dipahami melalui kalimat lengkapnya. Hasil ini adalah terjemahan mesin, bukan penjelasan tutor AI."],
       ["Bisakah situs menyimpan kalimat atau menerjemahkan offline?", "Situs tidak menyimpan riwayat atau pustaka ulasan dan memerlukan internet untuk terjemahan. " + nativeCopy["id"].sections[4][2]]
@@ -105,7 +105,7 @@ export const searchCopy = {
     questionsHeading: "Câu hỏi về học qua câu trực tuyến",
     languageHeading: "Ngôn ngữ dịch",
     faqs: [
-      ["Dịch câu và từng từ trực tuyến có miễn phí không?", "Có, không cần tài khoản. Bản web dùng dịch máy Google cho cả câu và từng từ, tối đa 400 ký tự và 40 từ mỗi lần phân tích. Giới hạn yêu cầu và khả năng cung cấp dịch vụ vẫn được áp dụng."],
+      ["Dịch câu và từng từ trực tuyến có miễn phí không?", "Có, không cần tài khoản. Các ví dụ trên web chạy cục bộ trong trình duyệt mà không gửi văn bản ra bên ngoài. Tải ứng dụng iPhone, iPad và Mac miễn phí để phân tích câu của bạn."],
       ["Có thể xuất từ vựng trong câu sang Anki không?", "Có. Chọn từ và xuất Anki CSV. Khi nhập vào Anki, ánh xạ cột Word và Meaning vào mặt trước và mặt sau của thẻ. Các cột Sentence, Translation, Source language và Target language giữ lại ngữ cảnh gốc. Đây là tệp CSV, không phải bộ thẻ APKG."],
       ["Nghĩa từng từ có luôn đúng với vai trò của nó trong câu không?", "Các từ được dịch riêng lẻ. Từ đa nghĩa hoặc từ có chức năng ngữ pháp vẫn cần được hiểu qua cả câu. Đây là bản dịch máy, không phải lời giải thích của gia sư AI."],
       ["Trang web có lưu câu hoặc dịch ngoại tuyến không?", "Trang web không lưu lịch sử hay thư viện ôn tập và cần internet để dịch. " + nativeCopy["vi"].sections[4][2]]
@@ -123,7 +123,7 @@ export const searchCopy = {
     questionsHeading: "Dúvidas sobre aprender com frases online",
     languageHeading: "Idiomas de tradução",
     faqs: [
-      ["O tradutor online de frases é gratuito?", "Sim, não é preciso criar conta. A versão web usa tradução automática do Google para a frase e cada palavra, com limite de 400 caracteres e 40 palavras por análise. A disponibilidade e os limites de solicitações continuam valendo."],
+      ["O tradutor online de frases é gratuito?", "Sim, não é preciso criar conta. Os exemplos do site rodam localmente no navegador sem enviar texto a serviços externos. Baixe o app gratuito para iPhone, iPad e Mac para analisar suas próprias frases."],
       ["Posso exportar as palavras de uma frase para o Anki?", "Sim. Selecione as palavras e exporte Anki CSV. Na importação para o Anki, associe Word e Meaning aos campos da frente e do verso do cartão. Sentence, Translation, Source language e Target language preservam o contexto original. O arquivo é CSV, não um baralho APKG."],
       ["A tradução de cada palavra corresponde sempre ao seu papel na frase?", "As palavras são traduzidas separadamente. Palavras com vários sentidos ou funções gramaticais precisam ser interpretadas junto com a frase completa. Os resultados são traduções automáticas, não explicações de um tutor de IA."],
       ["O site salva frases ou traduz offline?", "O site não salva histórico nem biblioteca de revisão e precisa de internet para traduzir. " + nativeCopy["pt-BR"].sections[4][2]]

@@ -19,7 +19,7 @@
     "sentence": "Votre phrase",
     "placeholder": "Collez une phrase que vous souhaitez étudier…",
     "analyze": "Analyser la phrase",
-    "recommend": "Suggérer une phrase",
+    "recommend": "Exemple suivant",
     "cancel": "Annuler",
     "clear": "Effacer",
     "paste": "Coller",
@@ -42,7 +42,7 @@
     "selected": "mots sélectionnés",
     "missing": "Traduction indisponible",
     "partial": "Certains mots n'ont pas pu être traduits. Relancez l'analyse.",
-    "notice": "La traduction en ligne utilise Google Translate. Ne saisissez pas d'informations sensibles. Les résultats restent dans cet onglet.",
+    "notice": "Les exemples contextuels s'exécutent localement dans votre navigateur sans envoyer de texte à un service externe. Téléchargez l'application gratuite pour vos propres phrases avec Apple Intelligence.",
     "appTitle": "Comprendre les phrases. Apprendre les mots en contexte. Réviser à intervalles espacés.",
     "appBody": "Sur iPhone, iPad et Mac, comprenez une phrase que vous souhaitez lire, enregistrez les mots utiles avec leur contexte d'origine et retrouvez-les à la prochaine révision. Recherchez dans votre bibliothèque locale, ajoutez des notes et exportez un fichier CSV selon votre méthode de travail.",
     "online": "Essayer en ligne",
@@ -57,7 +57,7 @@
     "noVoice": "Aucune voix n'est disponible pour cette langue sur votre appareil.",
     "speechFailed": "La lecture audio a échoué. Veuillez réessayer.",
     "privacyTitle": "Apprentissage de phrases en ligne",
-    "privacyBody": "Lorsque vous analysez une phrase sur ce site, son texte et les langues choisies sont envoyés depuis votre navigateur à Google Translate. Si la connexion directe échoue, notre Cloudflare Worker peut relayer la demande. Google traite ces demandes selon sa propre politique de confidentialité. Nous n'enregistrons ni le texte ni les résultats dans une base de données et ne conservons aucun historique d'apprentissage. Google et Cloudflare traitent des informations réseau, dont les adresses IP, pour fournir et protéger leurs services. Les adresses IP servent à limiter temporairement le nombre de demandes. Les fichiers d'export sont créés dans votre navigateur. La prononciation utilise les voix de votre navigateur ou de votre système d'exploitation et peut faire appel au service en ligne du fournisseur de voix. Évitez d'envoyer des informations personnelles ou sensibles."
+    "privacyBody": "Les exemples contextuels de ce site s'exécutent entièrement dans votre navigateur ; aucun texte n'est envoyé à Google Translate ni à un service de traduction externe. Nous ne conservons aucun historique d'apprentissage. Les fichiers d'export sont créés localement. La prononciation utilise les voix du navigateur ou du système. Téléchargez l'application gratuite pour iPhone, iPad et Mac afin d'analyser vos propres phrases avec Apple Intelligence ou Apple Translation hors ligne."
   },
   "native": {
     "title": "Comprendre les phrases. Apprendre les mots en contexte. Réviser à intervalles espacés.",
@@ -91,7 +91,7 @@
       [
         "Préparer les ressources linguistiques hors ligne",
         "PhraseCut peut-il traduire hors ligne ?",
-        "L'application native utilise Apple Translation. La traduction hors ligne nécessite une paire de langues source et cible prise en charge ainsi que les packs de langues installés sur l'appareil. Le téléchargement des ressources et l'obtention de nouvelles phrases suggérées nécessitent une connexion Internet. Le site utilise quant à lui la traduction automatique en ligne de Google ; sa liste de langues ne décrit pas la disponibilité de la traduction Apple."
+        "L'application native utilise Apple Intelligence (Private Cloud Compute sous OS 27+ et sur l'appareil sous OS 26+) sur les appareils compatibles pour la traduction contextuelle, avec repli sur Apple Translation pour les autres appareils et langues. La traduction hors ligne nécessite une paire de langues source et cible prise en charge ainsi que les packs de langues installés. Le téléchargement des ressources et les nouvelles suggestions nécessitent Internet. Le site exécute uniquement des exemples contextuels en local ; sa liste de langues ne décrit pas la disponibilité d'Apple."
       ],
       [
         "Explications de phrases en option",
@@ -107,9 +107,18 @@
     "imageAlt": "PhraseCut pour Mac : une phrase, sa traduction et les résultats mot à mot",
     "imageCaption": "Aperçu de l'application Mac en français",
     "steps": [
-      ["Comprendre", "Traduisez la phrase entière, puis examinez chaque mot."],
-      ["Conserver", "Enregistrez les mots utiles avec leur phrase d'origine dans l'application."],
-      ["Mémoriser", "Retrouvez-les lors des révisions espacées ou exportez votre bibliothèque au format CSV ou Anki CSV."]
+      [
+        "Comprendre",
+        "Traduisez la phrase entière, puis examinez chaque mot."
+      ],
+      [
+        "Conserver",
+        "Enregistrez les mots utiles avec leur phrase d'origine dans l'application."
+      ],
+      [
+        "Mémoriser",
+        "Retrouvez-les lors des révisions espacées ou exportez votre bibliothèque au format CSV ou Anki CSV."
+      ]
     ],
     "nativeFAQ": "À propos de l'application",
     "guide": "Guides pour apprendre à partir de phrases"
@@ -128,7 +137,7 @@
     "faqs": [
       [
         "Le traducteur de phrases en ligne est-il gratuit ?",
-        "Oui. L'outil Web ne nécessite aucun compte. Il utilise la traduction automatique de Google pour la phrase entière et chaque mot, avec une limite de 400 caractères et 40 mots par analyse. Des limites de disponibilité et de fréquence des demandes s'appliquent."
+        "Oui. La vitrine Web ne nécessite aucun compte et exécute des exemples contextuels localement dans votre navigateur sans envoyer de texte à des services externes. Téléchargez l'application gratuite pour iPhone, iPad et Mac pour analyser vos propres phrases."
       ],
       [
         "Puis-je exporter le vocabulaire d'une phrase vers Anki ?",
@@ -140,18 +149,37 @@
       ],
       [
         "Puis-je enregistrer des phrases ou traduire hors ligne sur le site ?",
-        "Le site ne conserve ni historique ni bibliothèque de révision et nécessite une connexion Internet pour traduire. L'application native utilise Apple Translation. La traduction hors ligne nécessite une paire de langues source et cible prise en charge ainsi que les packs de langues installés sur l'appareil. Le téléchargement des ressources et l'obtention de nouvelles phrases suggérées nécessitent une connexion Internet. Le site utilise quant à lui la traduction automatique en ligne de Google ; sa liste de langues ne décrit pas la disponibilité de la traduction Apple."
+        "Le site ne conserve ni historique ni bibliothèque de révision et exécute les exemples localement dans le navigateur. L'application native utilise Apple Intelligence (Private Cloud Compute sous OS 27+ et sur l'appareil sous OS 26+) sur les appareils compatibles pour la traduction contextuelle, avec repli sur Apple Translation pour les autres appareils et langues. La traduction hors ligne nécessite une paire de langues source et cible prise en charge ainsi que les packs de langues installés. Le téléchargement des ressources et les nouvelles suggestions nécessitent Internet. Le site exécute uniquement des exemples contextuels en local ; sa liste de langues ne décrit pas la disponibilité d'Apple."
       ]
     ]
   },
   "interest": {
     "topic": "Centre d'intérêt",
     "length": "Longueur de la phrase",
-    "topics": ["Tous les sujets", "Vie quotidienne", "Livres et récits", "Voyages", "Technologie", "Économie et affaires", "Sciences et nature", "Santé et bien-être", "Sport", "Monde et culture"],
-    "lengths": ["Toutes les longueurs", "Phrase courte", "Phrase plus longue"],
+    "topics": [
+      "Tous les sujets",
+      "Vie quotidienne",
+      "Livres et récits",
+      "Voyages",
+      "Technologie",
+      "Économie et affaires",
+      "Sciences et nature",
+      "Santé et bien-être",
+      "Sport",
+      "Monde et culture"
+    ],
+    "lengths": [
+      "Toutes les longueurs",
+      "Phrase courte",
+      "Phrase plus longue"
+    ],
     "speed": "Vitesse de lecture",
     "repeat": "Répéter la phrase",
-    "counts": ["Une fois", "3 fois", "5 fois"]
+    "counts": [
+      "Une fois",
+      "3 fois",
+      "5 fois"
+    ]
   },
   "sourceOverview": {
     "heading": "Apprenez des mots à partir d'articles qui correspondent à vos intérêts",
@@ -187,10 +215,22 @@
       "kicker": "Assistance",
       "lead": "Si la traduction, les packs de langues, la révision, l'export ou un autre élément de l'application ne fonctionne pas comme prévu, envoyez un court message en précisant si possible le modèle de votre appareil.",
       "sections": [
-        ["Adresse e-mail", "cameoshell09@gmail.com"],
-        ["Informations utiles à joindre", "Indiquez votre type d'appareil : iPhone, iPad ou Mac. Précisez la version de l'application affichée dans l'écran À propos, si elle est disponible, la paire de langues et ce que vous cherchiez à faire. Joignez une capture d'écran ou un enregistrement de l'écran si cela permet d'expliquer le problème."],
-        ["Pages associées", "Consultez l'aide pour apprendre à analyser une phrase, enregistrer les mots et expressions utiles, les réviser plus tard et exporter votre bibliothèque d'apprentissage. Consultez également la politique de confidentialité de PhraseCut."],
-        ["Installer PhraseCut", "Téléchargez PhraseCut sur iPhone, iPad et Mac depuis l'App Store."]
+        [
+          "Adresse e-mail",
+          "cameoshell09@gmail.com"
+        ],
+        [
+          "Informations utiles à joindre",
+          "Indiquez votre type d'appareil : iPhone, iPad ou Mac. Précisez la version de l'application affichée dans l'écran À propos, si elle est disponible, la paire de langues et ce que vous cherchiez à faire. Joignez une capture d'écran ou un enregistrement de l'écran si cela permet d'expliquer le problème."
+        ],
+        [
+          "Pages associées",
+          "Consultez l'aide pour apprendre à analyser une phrase, enregistrer les mots et expressions utiles, les réviser plus tard et exporter votre bibliothèque d'apprentissage. Consultez également la politique de confidentialité de PhraseCut."
+        ],
+        [
+          "Installer PhraseCut",
+          "Téléchargez PhraseCut sur iPhone, iPad et Mac depuis l'App Store."
+        ]
       ]
     },
     "privacy": {
@@ -200,13 +240,34 @@
       "kicker": "Confidentialité",
       "lead": "Date d'entrée en vigueur : 12 octobre 2026",
       "sections": [
-        ["Présentation", "Cette politique de confidentialité explique comment PhraseCut et son site associé, phrase-cut.luopeike.com, traitent les informations."],
-        ["Données de l'application", "PhraseCut est conçu pour conserver vos données d'apprentissage sur votre appareil. Les éléments enregistrés, les données de révision et les réglages de l'application sont stockés localement, sauf si vous les exportez vous-même."],
-        ["Informations personnelles", "Vous n'avez pas besoin de créer un compte pour utiliser l'application. Nous ne recueillons pas directement votre nom, votre adresse ou d'autres informations personnelles de profil similaires par l'intermédiaire de l'application."],
-        ["Analyse d'audience et suivi", "Ce site n'utilise pas d'outils d'analyse d'audience tiers ni de SDK publicitaires, et l'application n'établit pas de profil publicitaire à votre sujet."],
-        ["Exports et actions de l'utilisateur", "L'export de votre bibliothèque au format CSV ou dans des fichiers compatibles avec Anki est une action que vous déclenchez vous-même. Le fichier produit est ensuite pris en charge par la destination que vous choisissez."],
-        ["Contact", "Pour toute question concernant la confidentialité, contactez cameoshell09@gmail.com."],
-        ["Apprentissage de phrases en ligne", "Lorsque vous analysez une phrase sur ce site, son texte et les langues choisies sont envoyés depuis votre navigateur à Google Translate. Si la connexion directe échoue, notre Cloudflare Worker peut relayer la demande. Google traite ces demandes selon sa propre politique de confidentialité. Nous n'enregistrons ni le texte ni les résultats dans une base de données et ne conservons aucun historique d'apprentissage. Google et Cloudflare traitent des informations réseau, dont les adresses IP, pour fournir et protéger leurs services. Les adresses IP servent à limiter temporairement le nombre de demandes. Les fichiers d'export sont créés dans votre navigateur. La prononciation utilise les voix de votre navigateur ou de votre système d'exploitation et peut faire appel au service en ligne du fournisseur de voix. Évitez d'envoyer des informations personnelles ou sensibles."]
+        [
+          "Présentation",
+          "Cette politique de confidentialité explique comment PhraseCut et son site associé, phrase-cut.luopeike.com, traitent les informations."
+        ],
+        [
+          "Données de l'application",
+          "PhraseCut est conçu pour conserver vos données d'apprentissage sur votre appareil. Les éléments enregistrés, les données de révision et les réglages de l'application sont stockés localement, sauf si vous les exportez vous-même."
+        ],
+        [
+          "Informations personnelles",
+          "Vous n'avez pas besoin de créer un compte pour utiliser l'application. Nous ne recueillons pas directement votre nom, votre adresse ou d'autres informations personnelles de profil similaires par l'intermédiaire de l'application."
+        ],
+        [
+          "Analyse d'audience et suivi",
+          "Ce site n'utilise pas d'outils d'analyse d'audience tiers ni de SDK publicitaires, et l'application n'établit pas de profil publicitaire à votre sujet."
+        ],
+        [
+          "Exports et actions de l'utilisateur",
+          "L'export de votre bibliothèque au format CSV ou dans des fichiers compatibles avec Anki est une action que vous déclenchez vous-même. Le fichier produit est ensuite pris en charge par la destination que vous choisissez."
+        ],
+        [
+          "Contact",
+          "Pour toute question concernant la confidentialité, contactez cameoshell09@gmail.com."
+        ],
+        [
+          "Apprentissage de phrases en ligne",
+          "Les exemples contextuels de ce site s'exécutent entièrement dans votre navigateur ; aucun texte n'est envoyé à Google Translate ni à un service de traduction externe. Nous ne conservons aucun historique d'apprentissage. Les fichiers d'export sont créés localement. La prononciation utilise les voix du navigateur ou du système. Téléchargez l'application gratuite pour iPhone, iPad et Mac afin d'analyser vos propres phrases avec Apple Intelligence ou Apple Translation hors ligne."
+        ]
       ]
     }
   }

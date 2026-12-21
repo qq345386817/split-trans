@@ -103,3 +103,14 @@
   .recommendation-filters label:last-child { grid-column: 1 / -1; }
 }
 .recommendation-origin p { margin: 4px 0; color: var(--muted); }
+.showcase-controls { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 14px; }
+.showcase-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.showcase-app-cta { margin-top: 20px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-strong); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.showcase-app-cta h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.4; }
+.showcase-app-cta p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.showcase-app-cta .button { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .showcase-controls { grid-template-columns: minmax(0, 1fr); }
+  .showcase-app-cta { flex-direction: column; align-items: stretch; }
+  .showcase-app-cta .button { width: 100%; justify-content: center; }
+}
