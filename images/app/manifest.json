@@ -20,18 +20,22 @@
       "capturedAt": "2026-10-25T18:28:00.625Z"
     },
     "mac_zh_Hans_light_learn.webp": {
-      "width": 1174,
-      "height": 928,
-      "bytes": 43690,
-      "sha256": "a82a3c27d3ad75ed74c589949da715057b96e77d9a913041f039f18283f626bb",
-      "capturedAt": "2026-10-25T18:25:03.015Z"
+      "width": 1320,
+      "height": 900,
+      "bytes": 39716,
+      "sha256": "685e0742c4fc9b5adfea0fd4b9969efd745ff6815bbbda82148e93ef3016569b",
+      "capturedAt": "2026-12-21T16:25:02.753Z",
+      "version": "1.4.2",
+      "build": "35"
     },
     "mac_zh_Hans_dark_learn.webp": {
-      "width": 1218,
-      "height": 972,
-      "bytes": 48196,
-      "sha256": "c8cdc5f6ac8d2e7e5c556c338e1f9143b15b433e69c64e69341ec33e9db56d08",
-      "capturedAt": "2026-10-25T18:25:58.127Z"
+      "height": 900,
+      "width": 1320,
+      "bytes": 36582,
+      "sha256": "2ab467826ba844b18514146e594010d8cb8c1b742bfab48c0064219940571017",
+      "capturedAt": "2026-12-21T16:25:22.410Z",
+      "version": "1.4.2",
+      "build": "35"
     },
     "mac_zh_Hant_light_learn.webp": {
       "width": 1218,
