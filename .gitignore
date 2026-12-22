@@ -5,3 +5,4 @@ playwright-report/
 dist/
 __pycache__/
 *.pyc
+images/app/.screenshot-sync-*/

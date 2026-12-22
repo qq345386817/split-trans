@@ -67,6 +67,7 @@ function renderActiveShowcase() {
   for (const word of result.words) {
     const item = document.createElement("article");
     item.className = "word";
+    if (word.source.includes(" ")) item.dataset.phrase = "true";
 
     const source = document.createElement("div");
     source.className = "word-source";
@@ -111,6 +112,9 @@ function renderActiveShowcase() {
   }
 
   $("results").hidden = false;
+  document.querySelectorAll("[data-sample-pick]").forEach(pill => {
+    pill.setAttribute("aria-pressed", String(pill.dataset.samplePick === sampleId));
+  });
   updateSelection();
   status();
 }
@@ -125,6 +129,22 @@ function updateSelection() {
 
 $("showcase-sample").addEventListener("change", renderActiveShowcase);
 $("target-language").addEventListener("change", renderActiveShowcase);
+
+document.querySelectorAll("[data-sample-pick]").forEach(pill => {
+  pill.addEventListener("click", () => {
+    const sampleId = pill.dataset.samplePick;
+    if (!sampleId) return;
+    $("showcase-sample").value = sampleId;
+    renderActiveShowcase();
+  });
+});
+
+window.addEventListener("phrasecut:select-sample", event => {
+  const sampleId = event.detail;
+  if (!sampleId || !showcaseSamples.some(sample => sample.id === sampleId)) return;
+  $("showcase-sample").value = sampleId;
+  renderActiveShowcase();
+});
 
 $("recommend").addEventListener("click", () => {
   const select = $("showcase-sample");
