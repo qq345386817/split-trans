@@ -24,10 +24,11 @@ export function localizedShell(locale, content, route) {
 <link rel="canonical" href="${url}"><link rel="icon" href="/favicon/favicon.ico"><link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
 <meta name="apple-itunes-app" content="app-id=6740488386">
 <link rel="stylesheet" href="/style/base.css">
+<script type="module" src="/js/site.mjs"></script>
 ${schema.map(value => `<script type="application/ld+json">${JSON.stringify(value).replaceAll("<", "\\u003c")}</script>`).join("\n")}
-</head><body><div class="page"><div class="container${route === "index" ? "" : " narrow"}">
+</head><body><div class="page" id="top"><div class="container${route === "index" ? "" : " narrow"}">
 <header class="topbar"><a class="brand" href="./"><img src="/favicon/apple-touch-icon.png" alt=""><span>PhraseCut</span></a><nav class="nav"><a href="./">${escape(study.home)}</a><a href="help">${escape(study.help)}</a><a href="support">${escape(content.pages.support.kicker)}</a><a href="privacy-policy">${escape(study.privacy)}</a><a class="download-link" href="${appStore}?ct=website-${route === "index" ? "nav" : route}&mt=8">${escape(study.download)}</a></nav></header>
 <main class="article"><p class="kicker">${escape(page.kicker)}</p><h1>${escape(page.heading)}</h1><p class="lead">${escape(page.lead)}</p>${page.sections.map(([title, body]) => `<section><h2>${escape(title)}</h2><p>${escape(body)}</p></section>`).join("")}</main>
-<footer class="footer"><div class="footer-links"><a href="help">${escape(study.help)}</a><a href="support">${escape(content.pages.support.kicker)}</a><a href="privacy-policy">${escape(study.privacy)}</a><a href="mailto:cameoshell09@gmail.com">cameoshell09@gmail.com</a></div></footer>
+<footer class="footer"><div class="footer-links"><a href="help">${escape(study.help)}</a><a href="support">${escape(content.pages.support.kicker)}</a><a href="privacy-policy">${escape(study.privacy)}</a><a href="mailto:cameoshell09@gmail.com">cameoshell09@gmail.com</a><a class="back-to-top" href="#top">↑</a></div></footer>
 </div></div></body></html>\n`;
 }

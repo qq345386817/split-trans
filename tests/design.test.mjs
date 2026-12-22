@@ -62,3 +62,17 @@ test("design source files stay private to the checkout, not in the deployed arti
   assert.ok((await readFile(new URL("dist/style/theme.css", root), "utf8")).includes("--main: #2f6bff"));
   assert.ok((await readFile(new URL("dist/images/app/mac_en_US_light_learn.webp", root))).length);
 });
+
+test("all twelve homepages render the Hero before/after stage, storyboard, Bento grid, and site motion script", async () => {
+  for (const locale of Object.values(locales)) {
+    const html = await readFile(new URL((locale.folder ? `${locale.folder}/` : "") + "index.html", root), "utf8");
+    assert.ok(html.includes('class="hero-theater"'), `${locale.lang} missing hero-theater`);
+    assert.ok(html.includes('id="interactive-demo"'), `${locale.lang} missing interactive-demo`);
+    assert.ok(html.includes('class="learning-steps storyboard-grid"'), `${locale.lang} missing storyboard-grid`);
+    assert.ok(html.includes('class="bento-grid"'), `${locale.lang} missing bento-grid`);
+    assert.ok(html.includes('src="/js/site.mjs"'), `${locale.lang} missing site.mjs`);
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length, new Set(ids).size, `${locale.lang} has duplicate IDs`);
+  }
+  assert.ok((await readFile(new URL("dist/js/site.mjs", root), "utf8")).includes("phrasecut:select-sample"));
+});

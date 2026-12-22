@@ -10,6 +10,8 @@ import { sourceCopy, sourceFAQ, sourceOverview } from "./source-copy.mjs";
 import { workflowCopy } from "./workflow-copy.mjs";
 import { renderWorkspace } from "./study-layout.mjs";
 import { homeCopy } from "./home-copy.mjs";
+import { homeUICopy } from "./home-ui-copy.mjs";
+import { renderHero, renderWorkflowStoryboard, renderCapabilityBento, renderClosingCTA } from "./home-sections.mjs";
 import { nativeCopy } from "./native-copy.mjs";
 import { addedLocaleIDs, extraContent } from "./extra-locales.mjs";
 import { localizedShell } from "./localized-shell.mjs";
@@ -92,9 +94,9 @@ for (const baseCopy of Object.values(locales)) {
 <link rel="stylesheet" href="/style/theme.css?v=${themeVersion}"><link rel="stylesheet" href="/style/base.css?v=${baseStyleVersion}"><link rel="stylesheet" href="/style/study.css?v=${studyStyleVersion}">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", "@id": url + "#application", name: "PhraseCut Online", applicationCategory: "EducationalApplication", operatingSystem: "Web", url, description: copy.description, inLanguage: copy.lang, isAccessibleForFree: true, featureList: ["Curated contextual sentence showcase across 12 languages", "Multi-word phrase and phrasal verb breakdown", "Interest-based English excerpts from updating public RSS/API sources", "Browser pronunciation with adjustable speed and repeats", "CSV export", "Anki-compatible CSV export"], publisher: { "@type": "Person", name: "Peter Luo" }, isPartOf: { "@type": "WebSite", name: "PhraseCut", url: origin + "/" } })}</script>
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
-<script id="study-copy" type="application/json">${data}</script><script type="module" src="/js/study.mjs"></script>
+<script id="study-copy" type="application/json">${data}</script><script type="module" src="/js/site.mjs"></script><script type="module" src="/js/study.mjs"></script>
 </head>
-<body class="study-page"><div class="page"><div class="container">
+<body class="study-page"><div class="page" id="top"><div class="container">
 <header class="topbar"><a class="brand" href="./"><img src="/favicon/apple-touch-icon.png" alt=""><span>PhraseCut</span></a><nav class="nav"><a href="./">${copy.home}</a><a href="help">${copy.help}</a><a href="privacy-policy">${copy.privacy}</a><select class="language-switch" id="site-language" aria-label="Language">${options}</select><a class="download-link" href="${appStore}?ct=website-study&mt=8">${copy.download}</a></nav></header>
 <main>
 <header class="study-heading"><h1>${copy.heading}</h1></header>
@@ -129,29 +131,39 @@ ${faqs.map(([question, answer]) => `<details class="study-question"><summary>${e
     if (!content.includes('class="online-nav"')) content = content.replace(/(<nav class="nav"[^>]*>)/, `$1<a class="online-nav" href="study">${copy.online}</a>`);
     if (filename === "index.html") {
       const home = homeCopy[copy.lang];
+      const ui = homeUICopy[copy.lang];
       const nativeFAQ = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: native.sections.map(([, question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
       const { light: lightScreenshot, dark: darkScreenshot } = appScreenshots[copy.lang];
       const nativeQuestions = nativeFAQ.mainEntity.map(item => `<details class="faq-item"><summary>${escape(item.name)}</summary><p>${escape(item.acceptedAnswer.text)}</p></details>`).join("\n");
       content = content.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, `<main>
-<header class="home-heading"><h1>PhraseCut</h1><p class="lead">${escape(home.tagline)}</p></header>
+${renderHero(copy, home, ui, appStore, icon)}
+<section id="interactive-demo" class="band-section demo-theater-band" data-reveal>
+<div class="band-header"><p class="eyebrow">${escape(ui.eyebrowDemo)}</p><h2>${escape(ui.demoHeading)}</h2></div>
 ${renderWorkspace(copy)}
-<section class="native-section" id="app"><div class="native-heading"><div><h2>${escape(home.nativeTitle)}</h2><p>${escape(home.nativeBody)}</p></div><a class="button primary" href="${appStore}?ct=website-home&mt=8">${icon("download")}${copy.download}</a></div>
-<figure class="native-screenshot"><picture><source media="(prefers-color-scheme: dark)" srcset="${darkScreenshot.url}" width="${darkScreenshot.width}" height="${darkScreenshot.height}"><img src="${lightScreenshot.url}" alt="${escape(home.imageAlt)}" width="${lightScreenshot.width}" height="${lightScreenshot.height}" loading="lazy" decoding="async"></picture><figcaption>${escape(home.imageCaption)} · ${escape(lightScreenshot.version)}</figcaption></figure></section>
-<section data-study-workflow><h2>${escape(workflowCopy[copy.lang].title)}</h2><div class="learning-steps">${home.steps.map(([title, body], index) => `<article><span class="step-number">0${index + 1}</span><h3>${escape(title)}</h3><p>${escape(body)}</p></article>`).join("")}</div></section>
-<section data-search-overview><h2><a href="study">${seo.overviewHeading}</a></h2><p>${seo.overview}</p><a class="text-link" href="help">${copy.help}</a></section>
+</section>
+${renderWorkflowStoryboard(workflowCopy[copy.lang], home, ui)}
+${renderCapabilityBento(native, ui)}
+<section class="band-section native-section" id="app" data-reveal><div class="native-heading"><div><p class="eyebrow">${escape(ui.eyebrowNative)}</p><h2>${escape(home.nativeTitle)}</h2><p>${escape(home.nativeBody)}</p></div><a class="button primary" href="${appStore}?ct=website-home&mt=8">${icon("download")}${copy.download}</a></div>
+<figure class="native-screenshot native-pedestal"><picture><source media="(prefers-color-scheme: dark)" srcset="${darkScreenshot.url}" width="${darkScreenshot.width}" height="${darkScreenshot.height}"><img src="${lightScreenshot.url}" alt="${escape(home.imageAlt)}" width="${lightScreenshot.width}" height="${lightScreenshot.height}" loading="lazy" decoding="async"></picture><figcaption>${escape(home.imageCaption)} · ${escape(lightScreenshot.version)}</figcaption></figure></section>
+<div class="sources-guides-band" data-reveal>
+<p class="eyebrow">${escape(ui.eyebrowSources)}</p>
 ${sourceSection(copy.lang)}
-<section class="home-faq"><h2>${escape(home.nativeFAQ)}</h2>${nativeQuestions}</section>
+<section data-search-overview><h2><a href="study">${seo.overviewHeading}</a></h2><p>${seo.overview}</p><a class="text-link" href="help">${copy.help}</a></section>
 ${copy.lang === "en" ? `<section class="home-guides"><h2>${home.guide}</h2><div class="guide-links"><a href="learn-words-from-sentences">How to learn words from sentences</a><a href="sentence-based-vocabulary">Sentence-based vocabulary</a><a href="export-language-study-materials">CSV and Anki export</a></div></section>` : ""}
+</div>
+<section class="band-section home-faq" data-reveal><div class="band-header"><p class="eyebrow">${escape(ui.eyebrowFAQ)}</p><h2>${escape(home.nativeFAQ)}</h2></div>${nativeQuestions}</section>
+${renderClosingCTA(copy, ui, appStore, icon)}
 </main>`);
       content = content.replace(/<body[^>]*>/, '<body class="study-page home-page">');
       const homeOptions = Object.values(locales).map(other => `<option value="${other.folder ? `/${other.folder}/` : "/"}"${other.lang === copy.lang ? " selected" : ""}>${other.name}</option>`).join("");
-      content = content.replace(/<nav class="nav"[^>]*>[\s\S]*?<\/nav>/, `<nav class="nav" aria-label="PhraseCut"><a href="help">${copy.help}</a><a href="privacy-policy">${copy.privacy}</a><select class="language-switch" id="site-language" aria-label="Language">${homeOptions}</select><a class="download-link" href="${appStore}?ct=website-nav&mt=8">${copy.download}</a></nav>`);
+      content = content.replace(/<nav class="nav"[^>]*>[\s\S]*?<\/nav>/, `<nav class="nav" aria-label="PhraseCut"><a href="#interactive-demo">${escape(ui.tryDemoCTA)}</a><a href="help">${copy.help}</a><a href="privacy-policy">${copy.privacy}</a><select class="language-switch" id="site-language" aria-label="Language">${homeOptions}</select><a class="download-link" href="${appStore}?ct=website-nav&mt=8">${copy.download}</a></nav>`);
       content = content.replace(/<script id="study-copy" type="application\/json">[\s\S]*?<\/script>\n?/g, "");
       content = content.replace(/<script type="application\/ld\+json" data-web-workspace>[\s\S]*?<\/script>\n?/g, "");
       const homeURL = `${origin}/${copy.folder ? copy.folder + "/" : ""}`;
       const webSchema = { "@context": "https://schema.org", "@type": "WebApplication", "@id": homeURL + "#workspace", name: "PhraseCut Online", url: homeURL, applicationCategory: "EducationalApplication", operatingSystem: "Web", isAccessibleForFree: true, inLanguage: copy.lang, description: seo.toolDescription };
       content = content.replace("</head>", `<script type="application/ld+json" data-web-workspace>${JSON.stringify(webSchema)}</script>\n</head>`);
       if (!content.includes('src="/js/study.mjs"')) content = content.replace("</head>", '<script type="module" src="/js/study.mjs"></script>\n</head>');
+      if (!content.includes('src="/js/site.mjs"')) content = content.replace("</head>", '<script type="module" src="/js/site.mjs"></script>\n</head>');
       content = content.replace(/<meta name="phrasecut-api"[^>]*>\n?/g, "");
       if (!content.includes('name="apple-itunes-app"')) content = content.replace("</head>", '<meta name="apple-itunes-app" content="app-id=6740488386">\n</head>');
       content = content.replace(/<link rel="stylesheet" href="[^\"]*style\/study\.css[^\"]*">/g, "");
@@ -184,6 +196,8 @@ ${copy.lang === "en" ? `<section class="home-guides"><h2>${home.guide}</h2><div 
         });
     }
     if (!content.includes('rel="describedby"')) content = content.replace("</head>", '<link rel="describedby" href="/llms.txt" type="text/plain">\n</head>');
+    if (!content.includes('src="/js/site.mjs"')) content = content.replace("</head>", '<script type="module" src="/js/site.mjs"></script>\n</head>');
+    if (!content.includes('id="top"')) content = content.replace('<div class="page">', '<div class="page" id="top">');
     if (!content.includes('name="apple-itunes-app"')) content = content.replace("</head>", '<meta name="apple-itunes-app" content="app-id=6740488386">\n</head>');
     const pageCampaign = filename === "help.html" ? "help"
       : filename === "support.html" ? "support"

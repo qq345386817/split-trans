@@ -6,7 +6,16 @@ const button = (id, name, label, extra = "") => `<button id="${id}" type="button
 
 // Home and /study mount the same curated contextual showcase with zero external translation calls.
 export function renderWorkspace(copy) {
-  return `<div id="study-form" class="study-workspace showcase-workspace">
+  return `<div class="demo-window-shell">
+<div class="mac-titlebar demo-titlebar" aria-hidden="true">
+<span class="traffic-lights"><i class="tl-red"></i><i class="tl-amber"></i><i class="tl-green"></i></span>
+<span class="mac-titlebar-text">PhraseCut · ${escape(copy.result)}</span>
+<span class="demo-local-chip">${escape(copy.csv)} / ${escape(copy.anki)}</span>
+</div>
+<div class="sample-pill-strip" role="group" aria-label="${escape(copy.sentence)}">
+${showcaseSamples.map((sample, index) => `<button type="button" class="sample-pill" data-sample-pick="${sample.id}" aria-pressed="${index === 0 ? "true" : "false"}"><span>0${index + 1}</span></button>`).join("")}
+</div>
+<div id="study-form" class="study-workspace showcase-workspace">
 <div class="language-pair showcase-controls">
 <label>${copy.sentence}<select id="showcase-sample">${showcaseSamples.map((sample, index) => `<option value="${sample.id}">0${index + 1} · ${escape(sample.source)}</option>`).join("")}</select></label>
 <label>${copy.targetLabel}<select id="target-language"></select></label>
@@ -26,5 +35,6 @@ ${button("copy-result", "copy", copy.copy, 'class="icon-button" title="' + escap
 <div class="word-heading"><h2>${copy.words}</h2><button id="select-all" type="button" class="text-button">${copy.selectAll}</button></div><div id="word-grid" class="word-grid"></div>
 <div class="export-toolbar"><span id="selection-count" aria-live="polite"></span><label class="export-format">${copy.format}<select id="export-format"><option value="csv">${copy.csv}</option><option value="anki">${copy.anki}</option></select></label>${button("export", "download", copy.export, 'class="secondary"')}</div>
 <div class="showcase-app-cta"><div><h3>${escape(copy.appTitle)}</h3><p>${escape(copy.appBody)}</p></div><a class="button primary" href="https://apps.apple.com/app/id6740488386?ct=website-workspace&mt=8">${icon("download")}${escape(copy.download)}</a></div>
-</section>`;
+</section>
+</div>`;
 }
